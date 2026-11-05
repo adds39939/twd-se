@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using TwdSaveEditor.Core.Model;
 using TwdSaveEditor.Core.Serialization;
 using TwdSaveEditor.Season.Common.Abstractions;
@@ -12,6 +13,7 @@ public class SaveEditorService
     private readonly ISeasonRegistry _registry;
     private readonly ISaveBundleSerializer _serializer;
     private readonly SaveBackupService _backup;
+    private readonly ILogger<SaveEditorService> _logger;
     private readonly HashSet<SaveSlot> _modified = [];
     private readonly Dictionary<SaveSlot, int> _revisions = [];
     private readonly Dictionary<string, byte[]> _uploaded = new(StringComparer.OrdinalIgnoreCase);
@@ -34,12 +36,13 @@ public class SaveEditorService
     public event Action<string, string>? OnNotification;
 
     public SaveEditorService(IFileSystemService fs, ISeasonRegistry registry,
-        ISaveBundleSerializer serializer, SaveBackupService backup)
+        ISaveBundleSerializer serializer, SaveBackupService backup, ILogger<SaveEditorService> logger)
     {
         _fs = fs;
         _registry = registry;
         _serializer = serializer;
         _backup = backup;
+        _logger = logger;
     }
 
     public void NotifyStateChanged() => StateChanged?.Invoke();
@@ -141,6 +144,7 @@ public class SaveEditorService
         }
         catch (Exception ex)
         {
+            _logger.LogError(ex, "Couldn't read the save folder {DirectoryName}", DirectoryName);
             Notify($"Couldn't read the save folder: {ex.Message}", "error");
         }
         finally
@@ -199,6 +203,7 @@ public class SaveEditorService
             }
             catch (Exception ex)
             {
+                _logger.LogError(ex, "Couldn't read {FileName}", fileName);
                 Notify($"Couldn't read {fileName}: {ex.Message}", "error");
             }
         }
@@ -293,6 +298,7 @@ public class SaveEditorService
         }
         catch (Exception ex)
         {
+            _logger.LogError(ex, "Couldn't save {FileName}", slot.FileName);
             Notify($"Couldn't save {slot.FileName}: {ex.Message}", "error");
         }
 
@@ -327,6 +333,7 @@ public class SaveEditorService
         }
         catch (Exception ex)
         {
+            _logger.LogError(ex, "Couldn't reload {FileName}", slot.FileName);
             Notify($"Couldn't reload {slot.FileName}: {ex.Message}", "error");
         }
         finally
@@ -427,6 +434,7 @@ public class SaveEditorService
         }
         catch (Exception ex)
         {
+            _logger.LogError(ex, "Couldn't create {FileName}", fileName);
             Notify($"Couldn't create {fileName ?? "the save"}: {ex.Message}", "error");
             NotifyStateChanged();
             return null;

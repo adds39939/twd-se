@@ -60,7 +60,7 @@ Other browsers can upload the save files instead. **Download Changes** then down
 - A save set to the start of an episode is listed as a new game: select the slot, pick the episode and press Play.
 - If Steam reports a cloud sync conflict when the game starts, keep the local files.
 
-If a save doesn't load or looks wrong, [open an issue](https://github.com/adds39939/twd-se/issues/new) and attach the slot's files: `wdN_saveslotX.bundle` and the `_wdN_saveslotX_*` files next to it.
+If a save doesn't load or looks wrong, click **Report Issue** in the editor's footer. It opens a [GitHub issue](https://github.com/adds39939/twd-se/issues/new/choose) with the editor version, your browser and the browser log already filled in. Attach the slot's files to it, zipped: `wdN_saveslotX.bundle` and the `_wdN_saveslotX_*` files next to it.
 
 ## Building
 

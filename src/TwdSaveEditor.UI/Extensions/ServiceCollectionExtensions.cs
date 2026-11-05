@@ -14,6 +14,8 @@ public static class ServiceCollectionExtensions
             services.AddScoped<IFileSystemService, FileSystemService>();
             services.AddScoped<SaveBackupService>();
             services.AddScoped<SaveEditorService>();
+            services.AddScoped<IBrowserDiagnosticsService, BrowserDiagnosticsService>();
+            services.AddScoped<IssueReportService>();
 
             return services;
         }

@@ -1,0 +1,11 @@
+name: Feature request
+description: Something the editor should be able to do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: What would you like the editor to do?
+      description: Which season and save does it concern, and what would you change if you could?
+    validations:
+      required: true

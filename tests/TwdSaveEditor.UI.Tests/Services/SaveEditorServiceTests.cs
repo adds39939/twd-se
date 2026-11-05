@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using FakeItEasy;
+using Microsoft.Extensions.Logging.Abstractions;
 using TwdSaveEditor.Core.Binary.Bundles;
 using TwdSaveEditor.Core.Model;
 using TwdSaveEditor.Core.Serialization;
@@ -39,7 +40,8 @@ public class SaveEditorServiceTests
     };
 
     private SaveEditorService Service(ISeasonRegistry? registry = null) =>
-        new(_fs, registry ?? _registry, A.Fake<ISaveBundleSerializer>(), new SaveBackupService(_fs, _backupFiles));
+        new(_fs, registry ?? _registry, A.Fake<ISaveBundleSerializer>(), new SaveBackupService(_fs, _backupFiles),
+            NullLogger<SaveEditorService>.Instance);
 
     private SaveEditorService ServiceWith(params SaveSlot[] saves)
     {
@@ -56,7 +58,8 @@ public class SaveEditorServiceTests
     }
 
     private SaveEditorService ServiceReadingSaves() =>
-        new(_fs, TestSeasons.Registry, new SaveBundleSerializer(), new SaveBackupService(_fs, _backupFiles));
+        new(_fs, TestSeasons.Registry, new SaveBundleSerializer(), new SaveBackupService(_fs, _backupFiles),
+            NullLogger<SaveEditorService>.Instance);
 
     [Fact]
     public void MarkModified_MarksOnlyThatSave()

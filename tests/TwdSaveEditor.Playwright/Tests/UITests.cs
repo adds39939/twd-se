@@ -113,4 +113,25 @@ public class UITests
 
         await Assertions.Expect(page.Locator("[data-testid='app-version']")).ToHaveTextAsync("dev");
     }
+
+    [Fact]
+    public async Task Footer_ReportIssueOpensAPrefilledBugReport()
+    {
+        var page = await _fixture.NewPage();
+        var link = page.Locator("[data-testid='report-issue']");
+        await Assertions.Expect(link).ToHaveAttributeAsync("href", "https://github.com/adds39939/twd-se/issues/new?template=bug_report.yml");
+        await page.WaitForFunctionAsync("() => !/native code/.test(console.warn.toString())");
+        await page.EvaluateAsync("() => { window.open = url => { window.openedIssueUrl = url; return {}; }; console.warn('issue report probe'); }");
+
+        await link.ClickAsync();
+
+        await page.WaitForFunctionAsync("() => window.openedIssueUrl");
+        var url = await page.EvaluateAsync<string>("() => window.openedIssueUrl");
+        Assert.StartsWith("https://github.com/adds39939/twd-se/issues/new?template=bug_report.yml&version=dev&browser=", url);
+        Assert.Contains("&environment=Display%20mode%3A%20browser%20tab%0AURL%3A%20", url);
+        Assert.Contains("File%20System%20Access%20API%3A%20supported", url);
+        Assert.Contains("&logs=", url);
+        Assert.Contains("warn%20%20issue%20report%20probe", url);
+        Assert.Equal(page.Url, await page.EvaluateAsync<string>("() => location.href"));
+    }
 }

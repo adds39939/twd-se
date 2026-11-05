@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
@@ -147,42 +146,12 @@ public partial class SaveBrowser : IDisposable
         var revision = Editor.Revision(save);
         if (!_summaries.TryGetValue(save, out var cached) || cached.Revision != revision)
         {
-            cached = (revision, Summarize(save));
+            cached = (revision, SaveSummaries.Summarize(Registry, save));
             _summaries[save] = cached;
         }
 
         return cached.Summary;
     }
-
-    private SaveSummary Summarize(SaveSlot save)
-    {
-        var season = save.DetectedSeasonKey != null ? Registry.Get(save.DetectedSeasonKey) : null;
-        var slot = SlotNumber().Match(save.FileName) is { Success: true } match ? $"Slot {match.Groups[1].Value}" : null;
-        var title = string.Join(" · ", new[] { season?.Name, slot }.OfType<string>());
-        if (save.Metadata == null)
-        {
-            return new SaveSummary(title, "The save can't be read", null, true);
-        }
-
-        if (season is not IResumePointHandler resume)
-        {
-            return new SaveSummary(title, string.Empty, null, save.EventLogDamaged);
-        }
-
-        var state = resume.GetResumeState(save);
-        var episode = ResumeLabels.Episode(resume, state.Episode);
-        var position = state switch
-        {
-            { SeasonFinished: true } => "Season finished",
-            { CheckpointDamaged: true } => $"{episode} · checkpoint damaged",
-            { StartsFromBeginning: true } => $"{episode} · from the beginning",
-            _ => $"{episode} · {ResumeLabels.Checkpoint(state.Checkpoint)}",
-        };
-        return new SaveSummary(title, position, ResumeLabels.Saved(state.SavedAt), state.CheckpointDamaged || save.EventLogDamaged);
-    }
-
-    [GeneratedRegex(@"saveslot(\d+)", RegexOptions.IgnoreCase)]
-    private static partial Regex SlotNumber();
 
     public void Dispose()
     {

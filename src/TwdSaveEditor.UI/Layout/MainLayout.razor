@@ -21,7 +21,7 @@
                 <GitHubIcon /> Source
             </a>
             <span class="footer-sep">·</span>
-            <a href="https://github.com/adds39939/twd-se/issues/new" target="_blank" rel="noopener">
+            <a href="@IssueReportService.NewIssueUrl" target="_blank" rel="noopener" data-testid="report-issue" @onclick="ReportIssue" @onclick:preventDefault>
                 <IssueIcon /> Report Issue
             </a>
             <span class="footer-sep">·</span>

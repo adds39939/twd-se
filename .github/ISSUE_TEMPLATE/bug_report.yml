@@ -1,0 +1,57 @@
+name: Bug report
+description: A save won't load, an edit doesn't stick, or the game doesn't accept an edited save.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. **Report Issue** in the editor's footer opens this form with the version, browser, environment and browser log already filled in; if you came here another way, fill in what you can.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? If the game is involved, say what the game showed.
+    validations:
+      required: true
+  - type: dropdown
+    id: season
+    attributes:
+      label: Season
+      description: The season of the save you were editing.
+      options:
+        - Season 1
+        - "Season 1: 400 Days"
+        - Season 2
+        - Michonne
+        - A New Frontier (Season 3)
+        - The Final Season (Season 4)
+        - Not sure / more than one
+  - type: textarea
+    id: save-files
+    attributes:
+      label: Save files
+      description: |
+        The fastest way to get a fix is to attach the slot's files: `wdN_saveslotX.bundle` and the `_wdN_saveslotX_*` files next to it. Put them in a zip first, as GitHub doesn't accept them as they are, then drag the zip into this box. Leave it empty if you'd rather not share them.
+  - type: input
+    id: version
+    attributes:
+      label: Editor version
+      description: Shown at the bottom left of the editor.
+      placeholder: v1.2.0
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome 142 on Windows
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Filled in by Report Issue. Remove anything you don't want to share.
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Browser log
+      description: Filled in by Report Issue. Otherwise paste the output of the browser console (press F12, open the Console tab) from when the problem happened.
+      render: text
